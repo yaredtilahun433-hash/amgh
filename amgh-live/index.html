@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>አገውምድር ጠቅላላ ሆስፒታል | Agewmidir General Hospital</title>
+  <style>
+    :root {
+      --bg: #f4f7f9;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --down-bg: #fee2e2;
+      --down-text: #991b1b;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Ethiopic", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 48px;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+
+    .header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 14px; }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+      border-radius: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 4px;
+    }
+
+    .brand h1 { font-size: 1.25rem; font-weight: 800; color: var(--text); }
+    .brand p { font-size: 0.85rem; color: var(--muted); }
+
+    .brand-address {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .address-pin {
+      font-size: 0.92rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .lang-switch { display: flex; background: #f1f5f9; padding: 4px; border-radius: 10px; gap: 4px; }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+    }
+
+    .lang-btn.active { background: var(--primary); color: #ffffff; }
+
+    .emergency-bar {
+      background: var(--danger-bg);
+      border: 1px solid #fecaca;
+      border-radius: 14px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .emergency-text { color: #991b1b; font-weight: 700; font-size: 0.92rem; }
+    .phone-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .phone-btn {
+      background: var(--danger);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .section-head { margin: 24px 0 12px; }
+    .section-head h2 { font-size: 1.15rem; font-weight: 800; color: var(--text); }
+    .section-head p { font-size: 0.86rem; color: var(--muted); margin-top: 2px; }
+
+    .lab-intro-card {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      color: var(--primary-dark);
+    }
+
+    .lab-intro-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .lab-intro-menu {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .eq-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+
+    .eq-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .eq-title-am { font-weight: 700; font-size: 1rem; }
+    .eq-title-en { font-size: 0.84rem; color: var(--muted); }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: fit-content;
+      white-space: nowrap;
+    }
+
+    .status-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .status-down { background: var(--down-bg); color: var(--down-text); }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 12px;
+      align-items: start;
+    }
+
+    .lab-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 0;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .lab-card.open {
+      border-color: var(--primary);
+      border-left-width: 5px;
+      box-shadow: 0 6px 18px rgba(15, 118, 110, 0.12);
+    }
+
+    .lab-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .lab-toggle:hover { background: #f8fafc; }
+    .lab-card.open .lab-toggle { background: #f0fdfa; }
+
+    .lab-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lab-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .lab-card.open .lab-badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .lab-arrow {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      transition: transform 0.2s, background 0.2s, color 0.2s;
+    }
+
+    .lab-card.open .lab-arrow {
+      transform: rotate(180deg);
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .lab-body {
+      display: none;
+      padding: 12px 16px 14px;
+      border-top: 1px solid #ccfbf1;
+      background: #ffffff;
+    }
+
+    .lab-card.open .lab-body { display: block; }
+    .lab-body ul { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 0.84rem; color: #334155; }
+
+    .lab-subhead {
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .lab-subhead:first-child { margin-top: 0; }
+
+    .search-box {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+      background: #f8fafc;
+      color: #475569;
+      outline: none;
+      transition: background 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-box::placeholder { color: #94a3b8; }
+
+    .search-box:hover {
+      background: #ffffff;
+      border-color: #94a3b8;
+    }
+
+    .search-box:focus {
+      background: #ffffff;
+      color: var(--text);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .dept-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+
+    .dept-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .dept-num {
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.78rem;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .dept-am { font-weight: 700; font-size: 0.9rem; }
+    .dept-en { font-size: 0.8rem; color: var(--muted); }
+
+    .empty-msg {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      grid-column: 1 / -1;
+    }
+
+    body.lang-am .only-en,
+    body.lang-am .lang-sep { display: none !important; }
+
+    body.lang-en .only-am,
+    body.lang-en .lang-sep { display: none !important; }
+
+    .admin-panel {
+      display: none;
+      background: #ffffff;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .admin-panel.open { display: block; }
+    .admin-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+    .admin-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 12px; flex-wrap: wrap; }
+    .admin-row:last-child { border-bottom: none; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .status-btn { border: 1px solid var(--border); background: #f8fafc; padding: 6px 12px; border-radius: 8px; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .status-btn.active-ok { background: var(--ok-bg); color: var(--ok-text); border-color: #86efac; }
+    .status-btn.active-down { background: var(--down-bg); color: var(--down-text); border-color: #fca5a5; }
+    .close-admin { background: #f1f5f9; border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 0.82rem; }
+    .pin-box { display: flex; gap: 8px; margin-top: 10px; }
+    .pin-input { padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; width: 140px; }
+    .pin-submit { background: var(--primary); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; }
+
+    .footer {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .footer-note {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+  </style>
+</head>
+<body class="lang-both">
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <img src="logo.jpg" alt="Agewmidir General Hospital Logo" onerror="this.style.display='none'" />
+        <div>
+          <h1>
+            <span class="only-am">አገውምድር ጠቅላላ ሆስፒታል</span>
+            <span class="lang-sep"> | </span>
+            <span class="only-en">Agewmidir General Hospital</span>
+          </h1>
+          <p class="brand-address">
+            <span class="address-pin" aria-hidden="true">📍</span>
+            <span class="only-am">እንጅባራ፣ ቻግኒ መውጫ፣ ከዋናው አደባባይ 500 ሜትር ገባ ብሎ</span>
+            <span class="lang-sep"> • </span>
+            <span class="only-en">Injibara, Chagni Exit, 500m inside from the main roundabout</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="lang-switch">
+        <button class="lang-btn" onclick="setLang('am')" id="btn-am">አማ</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">EN</button>
+        <button class="lang-btn active" onclick="setLang('both')" id="btn-both">ሁሉንም</button>
+      </div>
+    </header>
+
+    <div class="emergency-bar">
+      <div class="emergency-text">
+        <span class="only-am">🚨 24 ሰዓት ክፍት ነው | የመረጃ እና የድንገተኛ መስመር</span>
+        <span class="lang-sep"> • </span>
+        <span class="only-en">24/7 Emergency &amp; Info</span>
+      </div>
+      <div class="phone-group">
+        <a href="tel:0582275506" class="phone-btn">📞 058 227 55 06</a>
+        <a href="tel:0582270656" class="phone-btn">📞 058 227 0656</a>
+      </div>
+    </div>
+
+    <section id="admin-panel" class="admin-panel">
+      <div class="admin-header">
+        <div>
+          <h3>
+            <span class="only-am">🔐 አድሚን ፓነል — የመሣሪያዎች ሁኔታ ማዘመኛ</span>
+            <span class="lang-sep"> | </span>
+            <span class="only-en">🔐 Admin Panel — Equipment Status</span>
+          </h3>
+          <p style="font-size: 0.82rem; color: var(--muted);">
+            <span class="only-am">ለውጦች ወዲያው በብራውዘሩ ውስጥ ይቀመጣሉ።</span>
+            <span class="lang-sep"> • </span>
+            <span class="only-en">Changes are saved locally in this browser.</span>
+          </p>
+        </div>
+        <button class="close-admin" onclick="closeAdmin()">
+          <span class="only-am">ዝጋ</span><span class="lang-sep"> / </span><span class="only-en">Close</span>
+        </button>
+      </div>
+
+      <div id="admin-login">
+        <p style="font-size: 0.88rem;">
+          <span class="only-am">ለመግባት የAdmin PIN ያስገቡ፦</span>
+          <span class="lang-sep"> / </span>
+          <span class="only-en">Enter Admin PIN to continue:</span>
+        </p>
+        <div class="pin-box">
+          <input type="password" id="pin-input" class="pin-input" placeholder="PIN" />
+          <button class="pin-submit" onclick="verifyPin()">
+            <span class="only-am">ግባ</span>
+            <span class="lang-sep"> / </span>
+            <span class="only-en">Login</span>
+          </button>
+        </div>
+        <p id="pin-error" style="color: var(--danger); font-size: 0.82rem; margin-top: 6px; display: none;">
+          <span class="only-am">ስህተት PIN! እባክዎ እንደገና ይሞክሩ።</span>
+          <span class="lang-sep"> / </span>
+          <span class="only-en">Incorrect PIN! Please try again.</span>
+        </p>
+      </div>
+
+      <div id="admin-controls" style="display: none;"></div>
+    </section>
+
+    <!-- 1. Diagnostic Equipment Status -->
+    <section>
+      <div class="section-head">
+        <h2>
+          <span class="only-am">የምርመራ መሣሪያዎች ሁኔታ</span>
+          <span class="lang-sep"> | </span>
+          <span class="only-en">Diagnostic Equipment Status</span>
+        </h2>
+        <p>
+          <span class="only-am">ወደ ሆስፒታሉ ከመምጣትዎ በፊት የመሣሪያዎችን ሁኔታ ያረጋግጡ።</span>
+          <span class="only-en">Check diagnostic equipment availability before visiting.</span>
+        </p>
+      </div>
+      <div id="eq-grid" class="eq-grid"></div>
+    </section>
+
+    <!-- 2. Laboratory Services (Collapsed by default, expandable via search) -->
+    <section id="lab-section">
+      <div class="section-head">
+        <h2>
+          <span class="only-am">የላቦራቶሪ ምርመራዎች</span>
+          <span class="lang-sep"> | </span>
+          <span class="only-en">Laboratory Services</span>
+        </h2>
+        <p>
+          <span class="only-am">ዝርዝር ምርመራዎችን ለማየት የፈለጉትን የላቦራቶሪ ክፍል ይጫኑ ወይም ምርመራ ይፈልጉ።</span>
+          <span class="only-en">Tap a laboratory department to view tests, or search for a specific test.</span>
+        </p>
+      </div>
+
+      <div class="lab-intro-card">
+        <div class="lab-intro-title">በሆስፒታላችን ላቦራቶሪ ከሚያገኙአቸው ምርመራዎች ውስጥ በከፊል</div>
+        <div class="lab-intro-menu">Available test menu (Active) 👇</div>
+      </div>
+
+      <input
+        type="text"
+        id="lab-search"
+        class="search-box"
+        placeholder="የላቦራቶሪ ምርመራ ይፈልጉ (CBC, TSH, CA125)... / Search lab test..."
+        oninput="renderLabs()"
+      />
+      <div id="lab-grid" class="lab-grid"></div>
+    </section>
+
+    <!-- 3. Medical Departments -->
+    <section>
+      <div class="section-head">
+        <h2>
+          <span class="only-am">የሕክምና ክፍሎች (31)</span>
+          <span class="lang-sep"> | </span>
+          <span class="only-en">Medical Departments &amp; Services</span>
+        </h2>
+        <p>
+          <span class="only-am">ሁሉም ሕክምናዎች የሚሰጡት በስፔሻሊስት እና በሰብስፔሻሊስት ሐኪሞች ነው።</span>
+          <span class="only-en">All services are provided by specialist and subspecialist physicians.</span>
+        </p>
+      </div>
+      <input
+        type="text"
+        id="dept-search"
+        class="search-box"
+        placeholder="ክፍል ይፈልጉ... / Search department..."
+        oninput="renderDepartments()"
+      />
+      <div id="dept-grid" class="dept-grid"></div>
+    </section>
+
+    <footer class="footer">
+      <div>
+        <span class="only-am">© 2026 አገውምድር ጠቅላላ ሆስፒታል</span>
+        <span class="lang-sep"> | </span>
+        <span class="only-en">© 2026 Agewmidir General Hospital</span>
+      </div>
+      <div class="footer-note">
+        <span class="only-am">ለድንገተኛ ሁኔታ በቀጥታ ይደውሉ። የመሣሪያዎች ሁኔታ እንደ ሆስፒታሉ የውስጥ ሪፖርት ሊለወጥ ይችላል።</span>
+        <span class="lang-sep"> • </span>
+        <span class="only-en">Call directly for emergencies; equipment status may change per hospital reports.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const ADMIN_PIN = '1994';
+    const STORAGE_KEY = 'amgh_equipment_status_v2';
+
+    const DEFAULT_EQUIPMENT = [
+      { id: 'ct', am: 'ሲቲ ስካን', en: 'CT Scan', status: 'ok' },
+      { id: 'xray', am: 'ዲጂታል ኤክስ-ሬይ', en: 'Digital X-Ray', status: 'ok' },
+      { id: 'us', am: 'ዶፕለር አልትራሳውንድ (x4)', en: 'Doppler Ultrasound (x4)', status: 'ok' },
+      { id: 'endo', am: 'ኢንዶስኮፒና ኮሎኖስኮፒ', en: 'Endoscopy & Colonoscopy', status: 'ok' }
+    ];
+
+    const STATUS_META = {
+      ok: { am: 'ይሠራል', en: 'Available', cls: 'status-ok' },
+      down: { am: 'ለጊዜው አይሠራም', en: 'Not working', cls: 'status-down' }
+    };
+
+    const SEARCH_PLACEHOLDERS = {
+      lab: {
+        am: 'የላቦራቶሪ ምርመራ ይፈልጉ (CBC, TSH, CA125)...',
+        en: 'Search lab test (CBC, TSH, CA125)...',
+        both: 'የላቦራቶሪ ምርመራ ይፈልጉ (CBC, TSH, CA125)... / Search lab test...'
+      },
+      dept: {
+        am: 'ክፍል ይፈልጉ...',
+        en: 'Search department...',
+        both: 'ክፍል ይፈልጉ... / Search department...'
+      }
+    };
+
+    const DEPARTMENTS = [
+      { am: 'ጠቅላላ የውስጥ ደዌ ህክምና', en: 'Internal Medicine' },
+      { am: 'ከፍተኛና ውስብስብ ቀዶ ህክምና', en: 'Major & Complex Surgery' },
+      { am: 'ጠቅላላ የህፃናት ህክምና', en: 'Pediatrics' },
+      { am: 'የማህፀንና ፅንስ ህክምና', en: 'Obstetrics & Gynecology' },
+      { am: 'የአጥንትና መገጣጠሚያ ህክምና', en: 'Orthopedics' },
+      { am: 'የአንገት በላይ (ENT) ህክምና', en: 'ENT (Ear, Nose & Throat)' },
+      { am: 'የአይን ህክምና', en: 'Ophthalmology' },
+      { am: 'የጥርስና የአፍ ህክምና', en: 'Dental & Oral Health' },
+      { am: 'የቆዳና የአባላዘር ህክምና', en: 'Dermatology & Venereology' },
+      { am: 'የነርቭ ህክምና', en: 'Neurology' },
+      { am: 'የልብ ህክምና', en: 'Cardiology' },
+      { am: 'የኩላሊት ህክምና', en: 'Nephrology' },
+      { am: 'የጨጓራና አንጀት ህክምና', en: 'Gastroenterology' },
+      { am: 'የሳንባና መተንፈሻ አካላት ህክምና', en: 'Pulmonology' },
+      { am: 'የሽንት ቧንቧ ቀዶ ህክምና', en: 'Urology' },
+      { am: 'የስኳርና ሆርሞን ህክምና', en: 'Endocrinology' },
+      { am: 'የአእምሮ ህክምና', en: 'Psychiatry' },
+      { am: 'የካንሰር ህክምና ክትትል', en: 'Oncology Care' },
+      { am: 'የፅኑ ህሙማን ክፍል (ICU)', en: 'Intensive Care Unit (ICU)' },
+      { am: 'የአራስ ህፃናት ፅኑ ህክምና (NICU)', en: 'Neonatal ICU (NICU)' },
+      { am: 'ድንገተኛና አደጋ ህክምና', en: 'Emergency & Trauma' },
+      { am: 'የራዲዮሎጂና ምስል ምርመራ', en: 'Radiology & Imaging' },
+      { am: 'የላቦራቶሪ አገልግሎት', en: 'Laboratory Services' },
+      { am: 'የፋርማሲ አገልግሎት', en: 'Pharmacy Services' },
+      { am: 'የፊዚዮቴራፒ ህክምና', en: 'Physiotherapy' },
+      { am: 'የስነ-ምግብ ምክር', en: 'Nutrition & Dietetics' },
+      { am: 'የደም ባንክና ልገሳ', en: 'Blood Bank Services' },
+      { am: 'የክትባት አገልግሎት', en: 'Immunization / Vaccination' },
+      { am: 'የቤተሰብ ምጣኔ', en: 'Family Planning' },
+      { am: 'የአምቡላንስ አገልግሎት', en: 'Ambulance Service' },
+      { am: 'ሌሎች አገልግሎቶች', en: 'Others' }
+    ];
+
+    const LAB_DEPARTMENTS = [
+      {
+        am: 'ሄማቶሎጂ ክፍል',
+        en: '1. Hematology Department',
+        groups: [
+          {
+            items: [
+              'Complete blood count (CBC)',
+              'Coagulation profile test (PT, INR, APTT)',
+              'ESR',
+              'Blood group and RH',
+              'Direct Coombs test',
+              'Indirect Coombs test',
+              'Differential count',
+              'Total cell count'
+            ]
+          }
+        ]
+      },
+      {
+        am: 'ፓራሲቶሎጂ ክፍል',
+        en: '2. Parasitology Department',
+        groups: [
+          {
+            items: [
+              'Direct stool examination',
+              'Blood film examination',
+              'SST for Leishmaniasis',
+              'SST for O. volvulus'
+            ]
+          }
+        ]
+      },
+      {
+        am: 'ማይክሮባዮሎጂ ክፍል',
+        en: '3. Microbiology Department',
+        groups: [
+          {
+            items: [
+              'Gram stain',
+              'KOH',
+              'SST for Leprosy',
+              'AFB stain',
+              'Indian ink test'
+            ]
+          }
+        ]
+      },
+      {
+        am: 'ሴሮሎጂ ክፍል',
+        en: '4. Serology Department',
+        groups: [
+          {
+            items: [
+              'HBsAg test qualitative',
+              'HCV test qualitative',
+              'Syphilis test',
+              'H. pylori Ag test',
+              'ASO test',
+              'RF test',
+              'HIV test',
+              'Widal test',
+              'Weil-Felix test',
+              'And others'
+            ]
+          }
+        ]
+      },
+      {
+        am: 'የሽንት ምርመራ',
+        en: '5. Urinalysis Test',
+        groups: [
+          {
+            items: [
+              'Urine chemical and microscopic examination',
+              'Urine HCG test',
+              '24-hour urine protein quantitative test'
+            ]
+          }
+        ]
+      },
+      {
+        am: 'የሰውነት ፈሳሽ ምርመራ',
+        en: '6. Body Fluid Analysis Test',
+        groups: [
+          {
+            items: [
+              'CSF analysis',
+              'Synovial fluid analysis',
+              'Semen analysis',
+              'Pleural fluid analysis',
+              'Ascites fluid analysis',
+              'And others'
+            ]
+          }
+        ]
+      },
+      {
+        am: 'ኬሚስትሪ ክፍል',
+        en: '7. Chemistry Department',
+        groups: [
+          {
+            subtitle: 'General Chemistry',
+            items: [
+              'Albumin',
+              'Total protein',
+              'Globulin',
+              'Uric acid',
+              'Creatinine',
+              'Urea / BUN',
+              'ALT',
+              'AST',
+              'ALP',
+              'GGT',
+              'Bilirubin total',
+              'Bilirubin direct',
+              'Cholesterol total',
+              'LDL',
+              'HDL',
+              'Triglycerides',
+              'Creatinine kinase'
+            ]
+          },
+          {
+            subtitle: 'Electrolyte Panel Test',
+            items: [
+              'Na+',
+              'K+',
+              'Cl-',
+              'TCa',
+              'nCa',
+              'iCa',
+              'pH',
+              'Phosphorus'
+            ]
+          },
+          {
+            subtitle: 'Hormone Test (All are quantitative)',
+            items: [
+              'FSH',
+              '25 OH Vitamin D',
+              'Prolactin',
+              'Troponin-I',
+              'Ferritin',
+              'Folate',
+              'Testosterone',
+              'Progesterone',
+              'TSH',
+              'Total T4',
+              'Free T3',
+              'Total T3',
+              'Free T4',
+              'Estradiol',
+              'Cortisol',
+              'HbA1C',
+              'AMH',
+              'CRP',
+              'Beta HCG',
+              'Vitamin B12',
+              'Anti-CCP',
+              'D-dimer',
+              'HBsAg-quantitative',
+              'HCV quantitative',
+              'Parathyroid hormone (PTH)',
+              'AFP',
+              'ANA quantitative',
+              'LH'
+            ]
+          },
+          {
+            subtitle: 'Tumor Markers',
+            items: [
+              'CA125',
+              'CA15-3',
+              'CA19-9',
+              'CK-MB',
+              'Total PSA'
+            ]
+          }
+        ]
+      },
+      {
+        am: 'ፓቶሎጂ ክፍል',
+        en: '8. Pathology Department',
+        groups: [
+          {
+            items: [
+              'Biopsy',
+              'FNAC',
+              'Pap smear',
+              'Fluid cytology',
+              'Bone marrow aspiration',
+              'Peripheral morphology'
+            ]
+          }
+        ]
+      }
+    ];
+
+    let currentLang = 'both';
+    const openLabs = new Set();
+
+    function normalizeStatus(val) {
+      return val === 'down' || val === 'busy' ? 'down' : 'ok';
+    }
+
+    function loadEquipmentState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return DEFAULT_EQUIPMENT.map(item => ({ ...item }));
+        const saved = JSON.parse(raw);
+        return DEFAULT_EQUIPMENT.map(item => ({
+          ...item,
+          status: normalizeStatus(saved[item.id] ?? item.status)
+        }));
+      } catch (e) {
+        return DEFAULT_EQUIPMENT.map(item => ({ ...item }));
+      }
+    }
+
+    function saveEquipmentState(list) {
+      const map = {};
+      list.forEach(item => { map[item.id] = item.status; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+    }
+
+    let equipment = loadEquipmentState();
+
+    function badgeLabel(isOpen) {
+      if (currentLang === 'am') return isOpen ? 'ዝጋ' : 'ክፈት';
+      if (currentLang === 'en') return isOpen ? 'Close' : 'Open';
+      return isOpen ? 'ዝጋ / Close' : 'ክፈት / Open';
+    }
+
+    function renderEquipment() {
+      const grid = document.getElementById('eq-grid');
+      grid.innerHTML = equipment.map(item => {
+        const meta = STATUS_META[item.status] || STATUS_META.ok;
+        return `
+          <div class="eq-card">
+            <div>
+              <div class="eq-title-am only-am">${item.am}</div>
+              <div class="eq-title-en only-en">${item.en}</div>
+            </div>
+            <div class="status-badge ${meta.cls}">
+              <span class="dot"></span>
+              <span class="only-am">${meta.am}</span>
+              <span class="lang-sep"> / </span>
+              <span class="only-en">${meta.en}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAdminControls() {
+      const wrap = document.getElementById('admin-controls');
+      wrap.innerHTML = equipment.map(item => `
+        <div class="admin-row">
+          <div>
+            <strong><span class="only-am">${item.am}</span><span class="lang-sep"> / </span><span class="only-en">${item.en}</span></strong>
+          </div>
+          <div class="btn-group">
+            <button class="status-btn ${item.status === 'ok' ? 'active-ok' : ''}" onclick="updateStatus('${item.id}', 'ok')">
+              ● <span class="only-am">ይሠራል</span><span class="lang-sep"> / </span><span class="only-en">Available</span>
+            </button>
+            <button class="status-btn ${item.status === 'down' ? 'active-down' : ''}" onclick="updateStatus('${item.id}', 'down')">
+              ● <span class="only-am">ለጊዜው አይሠራም</span><span class="lang-sep"> / </span><span class="only-en">Not working</span>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateStatus(id, newStatus) {
+      equipment = equipment.map(item => item.id === id ? { ...item, status: newStatus } : item);
+      saveEquipmentState(equipment);
+      renderEquipment();
+      renderAdminControls();
+    }
+
+    function renderDepartments() {
+      const q = document.getElementById('dept-search').value.trim().toLowerCase();
+      const filtered = DEPARTMENTS
+        .map((d, i) => ({ ...d, num: i + 1 }))
+        .filter(d => d.am.toLowerCase().includes(q) || d.en.toLowerCase().includes(q));
+
+      const grid = document.getElementById('dept-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-msg">ምንም ክፍል አልተገኘም / No matching department found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(d => `
+        <div class="dept-card">
+          <div class="dept-num">${d.num}</div>
+          <div>
+            <div class="dept-am only-am">${d.am}</div>
+            <div class="dept-en only-en">${d.en}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleLabCard(btn) {
+      const card = btn.closest('.lab-card');
+      const idx = card.dataset.index;
+      const isOpen = card.classList.toggle('open');
+      if (isOpen) {
+        openLabs.add(idx);
+      } else {
+        openLabs.delete(idx);
+      }
+      const badge = card.querySelector('[data-role="badge"]');
+      if (badge) {
+        badge.textContent = badgeLabel(isOpen);
+      }
+    }
+
+    function renderLabs() {
+      const q = document.getElementById('lab-search').value.trim().toLowerCase();
+      const grid = document.getElementById('lab-grid');
+
+      const matched = LAB_DEPARTMENTS
+        .map((dept, index) => {
+          const key = String(index);
+          if (!q) {
+            return { ...dept, key, isOpen: openLabs.has(key) };
+          }
+          const titleMatch = dept.am.toLowerCase().includes(q) || dept.en.toLowerCase().includes(q);
+          const filteredGroups = dept.groups
+            .map(grp => {
+              const subMatch = grp.subtitle && grp.subtitle.toLowerCase().includes(q);
+              const items = titleMatch || subMatch
+                ? grp.items
+                : grp.items.filter(t => t.toLowerCase().includes(q));
+              return { ...grp, items };
+            })
+            .filter(grp => grp.items.length > 0);
+
+          if (!filteredGroups.length) return null;
+          return { ...dept, key, groups: filteredGroups, isOpen: true };
+        })
+        .filter(Boolean);
+
+      if (!matched.length) {
+        grid.innerHTML = `<div class="empty-msg">ምንም የላቦራቶሪ ምርመራ አልተገኘም / No matching lab test found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = matched.map(dept => {
+        const groupsHtml = dept.groups.map(grp => `
+          ${grp.subtitle ? `<div class="lab-subhead">${grp.subtitle}</div>` : ''}
+          <ul>${grp.items.map(t => `<li>👉 ${t}</li>`).join('')}</ul>
+        `).join('');
+
+        const openClass = dept.isOpen ? ' open' : '';
+
+        return `
+          <div class="lab-card${openClass}" data-index="${dept.key}">
+            <button type="button" class="lab-toggle" onclick="toggleLabCard(this)">
+              <span>
+                <span class="only-en">${dept.en}</span>
+                <span class="lang-sep"> / </span>
+                <span class="only-am">${dept.am}</span>
+              </span>
+              <span class="lab-meta">
+                <span class="lab-badge" data-role="badge">${badgeLabel(dept.isOpen)}</span>
+                <span class="lab-arrow">▼</span>
+              </span>
+            </button>
+            <div class="lab-body">
+              ${groupsHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.body.className = `lang-${lang}`;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`btn-${lang}`).classList.add('active');
+      document.getElementById('lab-search').placeholder = SEARCH_PLACEHOLDERS.lab[lang] || SEARCH_PLACEHOLDERS.lab.both;
+      document.getElementById('dept-search').placeholder = SEARCH_PLACEHOLDERS.dept[lang] || SEARCH_PLACEHOLDERS.dept.both;
+      renderLabs();
+    }
+
+    function checkAdminHash() {
+      if (window.location.hash === '#admin') {
+        document.getElementById('admin-panel').classList.add('open');
+      }
+    }
+
+    function verifyPin() {
+      const input = document.getElementById('pin-input').value.trim();
+      const err = document.getElementById('pin-error');
+      if (input === ADMIN_PIN) {
+        err.style.display = 'none';
+        document.getElementById('admin-login').style.display = 'none';
+        document.getElementById('admin-controls').style.display = 'block';
+        renderAdminControls();
+      } else {
+        err.style.display = 'block';
+      }
+    }
+
+    function closeAdmin() {
+      document.getElementById('admin-panel').classList.remove('open');
+      history.replaceState(null, null, ' ');
+    }
+
+    window.addEventListener('hashchange', checkAdminHash);
+
+    renderEquipment();
+    setLang('both');
+    renderDepartments();
+    checkAdminHash();
+  </script>
+</body>
+</html>
